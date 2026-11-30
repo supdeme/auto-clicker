@@ -1,6 +1,6 @@
 ## 直接下载（免安装）
 
-不想装 Python 的话，直接到 [Releases](https://github.com/supdeme/auto-clicker/releases/latest) 下载 `AutoClicker-v1.1-win-x64.zip`，解压后双击 `AutoClicker.exe` 就能用。
+不想装 Python 的话，直接到 [Releases](https://github.com/supdeme/auto-clicker/releases/latest) 下载最新的 `AutoClicker-v*-win-x64.zip`（版本号见 Release 标题），解压后双击 `AutoClicker.exe` 就能用。
 
 首次运行如果弹出「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」即可（程序没有代码签名，这是系统对未签名 exe 的常规提示，不是病毒）。
 
