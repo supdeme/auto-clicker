@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 连点器（Windows 桌面版） · 版本 1.1
 =====================================
@@ -112,7 +112,7 @@ SCREEN_MODE_MONITOR = "monitor_off"
 SCREEN_MODE_CHOICES = (
     (SCREEN_MODE_NONE, "不清屏（推荐，最安全）"),
     (SCREEN_MODE_BLACK, "全屏黑窗（安全，推荐）"),
-    (SCREEN_MODE_MONITOR, "关闭显示器（进阶，有风险）"),
+    (SCREEN_MODE_MONITOR, "关闭显示器（会改用全屏黑窗）"),
 )
 SCREEN_MODE_KEYS = tuple(key for key, _ in SCREEN_MODE_CHOICES)
 SCREEN_MODE_LABEL_BY_KEY = {key: label for key, label in SCREEN_MODE_CHOICES}
@@ -2059,7 +2059,7 @@ class AutoClickerApp:
         mode = self._selected_screen_mode()
         if mode == SCREEN_MODE_MONITOR:
             text = (
-                "⚠ 已选“关闭显示器”（进阶）：程序会加 F7 硬退出、连按 3 次 ESC、"
+                "⚠ 已选“关闭显示器”：屏幕断电后无法继续点击，开始时会自动改用“全屏黑窗”（同样全黑、不发光，但能继续点）。"
                 "看门狗和退出自动唤醒，但仍建议优先用“全屏黑窗”。"
             )
             color = COLOR_RED
@@ -2110,23 +2110,30 @@ class AutoClickerApp:
 
         screen_mode = self._selected_screen_mode()
 
-        # “关闭显示器”是进阶模式：每次会话第一次使用时确认一次
-        if screen_mode == SCREEN_MODE_MONITOR and not self._monitor_warned:
-            if not messagebox.askokcancel(
-                "关闭显示器（进阶模式）",
-                "即将在点击开始后关闭显示器。\n\n"
-                "程序已加入以下保险：\n"
-                "· F7：随时紧急停止并唤醒屏幕（独立热键线程，界面卡住也有效）\n"
-                "· 连按 3 次 ESC：备用紧急停止\n"
-                "· 黑屏超过设定分钟数（默认 5 分钟）：自动唤醒并停止点击\n"
-                "· 关闭窗口 / 程序异常退出：自动唤醒显示器\n"
-                "· 黑屏期间点击间隔自动限速到 10 ms\n\n"
-                "如果屏幕黑掉后仍不放心，请优先选择“全屏黑窗”模式。\n\n"
-                "确实要使用“关闭显示器”吗？",
-                parent=self.root,
-            ):
-                return
-            self._monitor_warned = True
+        # “关闭显示器”在 1.1.1 起改为自动降级：
+        # 实测（Windows 11 + 独显）显示器断电后 SetCursorPos 必然失败，
+        # 连点会在 7 次左右中断并报“无法把鼠标移动到目标坐标”，
+        # 也就是“关屏”和“连点”物理上不共存。
+        # 与其报错停摆，不如自动改用“全屏黑窗”继续点，最终效果一致且不中断。
+        if screen_mode == SCREEN_MODE_MONITOR:
+            if not self._monitor_warned:
+                messagebox.showinfo(
+                    "已自动改用“全屏黑窗”",
+                    "“关闭显示器”无法与连点同时使用：屏幕断电后 Windows 会\n"
+                    "拒绝该程序移动鼠标，实测连点几次就会中断。\n\n"
+                    "为保证继续点击，本次已自动切换为“全屏黑窗”模式：\n"
+                    "屏幕变全黑（不发光、防烧屏），但点击照常进行。\n\n"
+                    "停止方式不变：F7，或连按 3 次 ESC。",
+                    parent=self.root,
+                )
+                self._monitor_warned = True
+            screen_mode = SCREEN_MODE_BLACK
+            try:
+                if getattr(self, "screen_mode_var", None) is not None:
+                    self.screen_mode_var.set(SCREEN_MODE_BLACK)
+                self._update_screen_mode_note()
+            except Exception:
+                pass
 
         # 黑屏模式下强制把实际点击间隔下限提到 10 ms，避免 1 ms 连点拖垮界面
         effective_interval = int(interval)
@@ -3079,4 +3086,6 @@ if __name__ == "__main__":
         except Exception:
             pass
         raise
+
+
 
