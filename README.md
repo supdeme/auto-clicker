@@ -1,3 +1,11 @@
+## 直接下载（免安装）
+
+不想装 Python 的话，直接到 [Releases](https://github.com/supdeme/auto-clicker/releases/latest) 下载 `AutoClicker-v1.1-win-x64.zip`，解压后双击 `AutoClicker.exe` 就能用。
+
+首次运行如果弹出「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」即可（程序没有代码签名，这是系统对未签名 exe 的常规提示，不是病毒）。
+
+---
+
 # Windows 连点器 1.1
 
 一个用 Python + tkinter 编写的 Windows 桌面连点器：把鼠标移动到固定坐标，按设定间隔持续点击。只使用 Python 标准库和 `ctypes`，**不需要安装 pywin32、pynput 等第三方包**。
