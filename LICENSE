@@ -1,16 +1,52 @@
-MIT License
+非商业使用许可 1.0（Non-Commercial License 1.0）
 
-Copyright (c) 2026 YangZiyou
+版权所有 (c) 2026 YangZiyou (supdeme)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+【你可以自由地】
+1. 使用本软件，包括个人学习、研究、教学、非营利项目。
+2. 复制、修改本软件，并把修改版本开源出去。
+3. 再分发本软件或其修改版本，包括公开到 GitHub 等代码托管平台。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+【你必须遵守】
+1. 不得将本软件或其任何修改版本用于商业目的。商业目的包括但不限于：
+   - 出售、出租、许可本软件或其修改版本；
+   - 把它集成或捆绑进付费产品、付费服务；
+   - 通过它直接或间接获取商业利益，例如广告变现、付费下载、按次收费、
+     代客部署收费、作为收费技术服务的一部分；
+   - 在企业或组织内部用于营利性经营活动。
+2. 修改版本同样受本许可约束：即使经过修改，也不得商用。
+3. 再分发时必须保留本许可文件与版权声明，并向接收者说明本许可条款。
+4. 不得移除或更改本许可与版权声明。
+
+【免责声明】
+本软件按「现状」提供，不附带任何明示或暗示的担保，包括但不限于适销性与
+特定用途适用性的担保。作者不对使用本软件造成的任何直接或间接损失承担责任。
+
+如需商业授权，请与版权持有人另行取得书面许可。
+
+--------------------------------------------------------------------------
+
+English (binding summary)
+
+Copyright (c) 2026 YangZiyou (supdeme)
+
+Permission is granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to use, copy,
+modify and redistribute the Software and modified versions of it, subject to
+the following conditions:
+
+1. No Commercial Use. You may not use the Software, or any modified version of
+   it, for any commercial purpose, including selling, licensing, renting,
+   bundling into a paid product or service, monetizing through advertising or
+   paid distribution, charging for deployment or support, or internal use in
+   for-profit business operations.
+2. Derivatives stay non-commercial. Modified versions remain subject to this
+   license even after modification.
+3. Attribution. Redistributions must retain this license file and the copyright
+   notice above, and must make these terms known to recipients.
+4. No removal. You may not remove or alter this license or the copyright notice.
+
+Commercial use requires separate written permission from the copyright holder.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
